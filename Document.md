@@ -6,7 +6,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/vendor/autoload.php';
 
 use D4Sign\D4Sign;
-use D4Sign\Data\UploadFields;
+use D4Sign\Data\Data\UploadFields;
 
 $d4sign = new D4Sign(
     'live',
