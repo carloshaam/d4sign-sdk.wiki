@@ -16,7 +16,7 @@ $d4sign = new D4Sign(
 $filePath = '/path/to/filename.pdf';
 
 try {
-    $safes = $d4sign->documents()->uploadDocumentByIdSafe('3904ec62-4d4a-4bda-9df2-d48dc6105cbd', [
+    $safes = $d4sign->documents()->uploadDocumentToSafe('3904ec62-4d4a-4bda-9df2-d48dc6105cbd', [
         'uuid_folder' => '3084c309-96aa-422e-9607-f587a319ca17', // Optional
         'file' => $filePath,
     ]);
@@ -27,7 +27,7 @@ try {
 }
 
 try {
-    $document = $d4sign->documents()->findAll();
+    $document = $d4sign->documents()->listDocuments();
 
     echo print_r($document->json(), true);
 } catch (\Exception $e) {
