@@ -6,6 +6,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/vendor/autoload.php';
 
 use D4Sign\D4Sign;
+use D4Sign\Data\UploadFields;
 
 $d4sign = new D4Sign(
     'live',
@@ -16,12 +17,20 @@ $d4sign = new D4Sign(
 $filePath = '/path/to/filename.pdf';
 
 try {
-    $safes = $d4sign->documents()->uploadDocumentToSafe('3904ec62-4d4a-4bda-9df2-d48dc6105cbd', [
-        'uuid_folder' => '3084c309-96aa-422e-9607-f587a319ca17', // Optional
-        'file' => $filePath,
-    ]);
+    $fields = new UploadFields($filePath);
+    $fields->setUuidFolder('uuid-folder'); //optional
+    $document = $d4sign->documents()->uploadDocumentToSafe('uuid-safe', $fields);
 
-    echo print_r($safes->json(), true);
+    echo print_r($document->json(), true);
+} catch (\Exception $e) {
+    echo 'Error during upload: ' . $e->getMessage();
+}
+
+try {
+    $fields = (new UploadFields($filePath));
+    $document = $d4sign->documents()->uploadRelatedDocument('uuid-document', $fields);
+
+    echo print_r($document->json(), true);
 } catch (\Exception $e) {
     echo 'Error during upload: ' . $e->getMessage();
 }
