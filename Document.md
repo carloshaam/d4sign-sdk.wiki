@@ -11,14 +11,14 @@ use D4Sign\Data\Data\UploadFields;
 $d4sign = new D4Sign(
     'live',
     'live_crypt',
-    'https://sandbox.d4sign.com.br/api/v1', // Sandbox
+    'https://sandbox.d4sign.com.br/api/v1', // sandbox
 );
 
 $filePath = '/path/to/filename.pdf';
 
 try {
     $fields = new UploadFields($filePath);
-    $fields->setUuidFolder('uuid-folder'); //optional
+    $fields->setUuidFolder('uuid-folder'); // optional
     $document = $d4sign->documents()->uploadDocumentToSafe('uuid-safe', $fields);
 
     echo print_r($document->json(), true);
