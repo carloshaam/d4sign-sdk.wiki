@@ -23,7 +23,7 @@ try {
 
     echo print_r($document->json(), true);
 } catch (\Exception $e) {
-    echo 'Error during upload: ' . $e->getMessage();
+    echo $e->getMessage();
 }
 
 try {
@@ -32,7 +32,7 @@ try {
 
     echo print_r($document->json(), true);
 } catch (\Exception $e) {
-    echo 'Error during upload: ' . $e->getMessage();
+    echo $e->getMessage();
 }
 
 try {
@@ -40,6 +40,19 @@ try {
 
     echo print_r($document->json(), true);
 } catch (\Exception $e) {
-    echo 'Error finding documents: ' . $e->getMessage();
+    echo $e->getMessage();
+}
+
+try {
+    $fields = new DownloadDocumentFields();
+    $fields->setType('PDF'); // optional
+    $fields->setLanguage('en'); // optional
+    $fields->setDocument(true); // optional
+
+    $document = $d4sign->documents()->downloadDocument('uuid-document', $fields); // $fields pode ser omitido
+
+    echo print_r($document->json(), true);
+} catch (\Exception $e) {
+    echo $e->getMessage();
 }
 ```
