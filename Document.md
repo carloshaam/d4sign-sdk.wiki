@@ -54,6 +54,14 @@ try {
 }
 
 try {
+    $templates = $d4sign->documents()->listTemplates();
+
+    echo print_r($templates->json(), true);
+} catch (\Exception $e) {
+    echo $e->getMessage();
+}
+
+try {
     $fields = new DownloadDocumentFields();
     $fields->setType('PDF'); // optional
     $fields->setLanguage('en'); // optional
