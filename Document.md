@@ -8,6 +8,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 use D4Sign\D4Sign;
 use D4Sign\Document\UploadDocumentFields;
 use D4Sign\Document\DownloadDocumentFields;
+use D4Sign\Utils\D4SignDocumentPhase;
 
 $d4sign = new D4Sign(
     'live',
@@ -37,9 +38,17 @@ try {
 }
 
 try {
-    $document = $d4sign->documents()->listDocuments();
+    $documents = $d4sign->documents()->listDocuments();
 
-    echo print_r($document->json(), true);
+    echo print_r($documents->json(), true);
+} catch (\Exception $e) {
+    echo $e->getMessage();
+}
+
+try {
+    $documents = $d4sign->documents()->listDocumentsByPhase(D4SignDocumentPhase::PHASE_WAITING_FOR_SIGNATURES);
+
+    echo print_r($documents->json(), true);
 } catch (\Exception $e) {
     echo $e->getMessage();
 }
